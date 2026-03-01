@@ -17,8 +17,11 @@ public function handle(Request $request, Closure $next)
     // API → JWT
     if ($request->is('api/*')) {
         try {
-            if ($token = JWTAuth::getToken()) {
-                $admin = JWTAuth::authenticate($token);
+            $token = $request->cookie('admin_token') ?: JWTAuth::getToken();
+            
+            if ($token) {
+                JWTAuth::setToken($token);
+                $admin = JWTAuth::authenticate();
                 \Log::info('JWT admin: ' . ($admin->id ?? 'none'));
 
                 if ($admin) {

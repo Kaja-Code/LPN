@@ -9,9 +9,14 @@ Route::get('/', function () {
 // use App\Http\Controllers\User\HomeController;
 
 // Route::get('/', [HomeController::class, 'index']);
+use App\Http\Controllers\Admin\AuthController;
+
 Route::get('/admin', function () {
     return view('admin.login');
 });
+
+Route::post('/admin/login', [AuthController::class, 'login']);
+Route::post('/admin/logout', [AuthController::class, 'logout'])->name('admin.logout');
 
 Route::middleware([AdminJwtMiddleware::class])->group(function() {
     Route::get('/admin/dashboard', function() { return view('admin.dashboard'); });
