@@ -1,250 +1,256 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Admin Dashboard')</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-
-    <style>
-        :root {
-            --sidebar-width: 240px;
-            --sidebar-collapsed-width: 70px;
-            --header-height: 60px;
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: '#111827',
+                        'dark-lighter': '#1f2937',
+                    }
+                }
+            }
         }
+    </script>
 
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            background: #f4f6f9;
-            transition: all 0.3s ease;
-        }
-
-        .sidebar {
-            width: var(--sidebar-width);
-            background: #1f2937;
-            color: white;
-            height: 100vh;
-            position: fixed;
-            left: 0;
-            top: 0;
-            padding-top: 20px;
-            transition: all 0.3s ease;
-            z-index: 1000;
-            overflow-x: hidden;
-        }
-
-        .sidebar.collapsed {
-            width: var(--sidebar-collapsed-width);
-        }
-
-        .sidebar a {
-            display: flex;
-            align-items: center;
-            color: #cbd5e1;
-            padding: 12px 0;
-            text-decoration: none;
-            white-space: nowrap;
-            overflow: hidden;
-            transition: all 0.3s ease;
-        }
-
-        .sidebar a:hover {
-            background: #374151;
-            color: white;
-        }
-
-        .sidebar a .icon {
-            min-width: var(--sidebar-collapsed-width);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 20px;
-        }
-
-        .sidebar a span.text {
-            margin-left: 0;
-            transition: opacity 0.3s ease;
-            opacity: 1;
-        }
-
-        .sidebar.collapsed a span.text {
-            opacity: 0;
-            pointer-events: none;
-            width: 0;
-        }
-
-        .content-wrapper {
-            margin-left: var(--sidebar-width);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            transition: all 0.3s ease;
-        }
-
-        .content-wrapper.full-width {
-            margin-left: var(--sidebar-collapsed-width);
-        }
-
-        .header {
-            background: #111827;
-            color: white;
-            padding: 0 20px;
-            height: var(--header-height);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            position: sticky;
-            top: 0;
-            z-index: 900;
-        }
-
-        .header-left {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .header-right {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-        }
-
-        .header-profile {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .profile-icon {
-            width: 32px;
-            height: 32px;
-            background: #374151;
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 14px;
-        }
-
-        .logout-btn {
-            background: #ef4444;
-            color: white;
-            border: none;
-            padding: 6px 12px;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 14px;
-            transition: background 0.2s;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .logout-btn:hover {
-            background: #dc2626;
-        }
-
-        .toggle-btn {
-            cursor: pointer;
-            font-size: 20px;
-            color: white;
-            background: none;
-            border: none;
-            padding: 5px;
-        }
-
-        .main-content {
-            flex: 1;
-            padding: 20px;
-        }
-
-        .card {
-            background: white;
-            padding: 20px;
-            border-radius: 8px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-        }
-
-        footer {
-            background: white;
-            padding: 15px 20px;
-            border-top: 1px solid #e5e7eb;
-            text-align: center;
-            color: #6b7280;
-            font-size: 0.875rem;
+    <style type="text/tailwindcss">
+        @layer components {
+            .sidebar-transition {
+                @apply transition-all duration-300 ease-in-out;
+            }
+            .sidebar-link {
+                @apply flex items-center px-4 py-3 text-gray-400 hover:text-white hover:bg-gray-700 rounded-lg mx-2 my-1 sidebar-transition;
+            }
+            .sidebar-link.active {
+                @apply text-white bg-blue-600;
+            }
+            .sidebar-collapsed-width {
+                width: 70px;
+            }
+            .sidebar-expanded-width {
+                width: 250px;
+            }
         }
     </style>
     @stack('styles')
 </head>
+<body class="bg-gray-100 font-sans text-gray-900 overflow-x-hidden">
 
-<body>
+    <!-- Sidebar -->
+    @include('admin.layouts.sidebar')
 
-@include('admin.layouts.sidebar')
+    <!-- Main Content Wrapper -->
+    <div id="contentWrapper" class="sidebar-transition flex flex-col min-h-screen ml-[250px]">
+        
+        <!-- Header -->
+        @include('admin.layouts.header')
 
-<div class="content-wrapper" id="contentWrapper">
+        <!-- Main Content Area -->
+        <main class="flex-grow p-6 pb-20">
+            @yield('content')
+        </main>
 
-    @include('admin.layouts.header')
+        <!-- Footer -->
+        @include('admin.layouts.footer')
 
-    <div class="main-content">
-        @yield('content')
     </div>
 
-    @include('admin.layouts.footer')
+    <!-- Change Password Modal -->
+    <div id="passwordModal" class="fixed inset-0 z-[100] hidden">
+        <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" onclick="closeChangePasswordModal()"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-md bg-white rounded-2xl shadow-2xl p-8 transform transition-all">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-xl font-bold text-gray-900">Change Password</h3>
+                <button onclick="closeChangePasswordModal()" class="text-gray-400 hover:text-gray-600">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
 
-</div>
+            <form id="changePasswordForm" onsubmit="handlePasswordChange(event)" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Current Password</label>
+                    <input type="password" name="current_password" required
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">New Password</label>
+                    <input type="password" name="new_password" required
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Confirm New Password</label>
+                    <input type="password" name="new_password_confirmation" required
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all">
+                </div>
 
-<form id="global-logout-form" action="{{ route('admin.logout') }}" method="POST" style="display: none;">
-    @csrf
-</form>
+                <div id="passwordError" class="hidden p-3 bg-red-50 text-red-600 text-sm rounded-lg"></div>
+                <div id="passwordSuccess" class="hidden p-3 bg-green-50 text-green-600 text-sm rounded-lg"></div>
 
-<script>
-// Sidebar Toggle logic
-const sidebar = document.getElementById('sidebar');
-const contentWrapper = document.getElementById('contentWrapper');
-const toggleBtn = document.getElementById('sidebarToggle');
+                <div class="pt-4 flex gap-3">
+                    <button type="button" onclick="closeChangePasswordModal()" 
+                        class="flex-1 px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors">
+                        Cancel
+                    </button>
+                    <button type="submit" id="submitPasswordBtn"
+                        class="flex-1 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors flex items-center justify-center gap-2">
+                        <span>Save Changes</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
 
-// Check local storage for preference
-if (localStorage.getItem('sidebar-collapsed') === 'true') {
-    sidebar.classList.add('collapsed');
-    contentWrapper.classList.add('full-width');
-}
+    <!-- Global Logout Form -->
+    <form id="global-logout-form" action="{{ route('admin.logout') }}" method="POST" class="hidden">
+        @csrf
+    </form>
 
-if(toggleBtn) {
-    toggleBtn.addEventListener('click', () => {
-        sidebar.classList.toggle('collapsed');
-        contentWrapper.classList.toggle('full-width');
-        localStorage.setItem('sidebar-collapsed', sidebar.classList.contains('collapsed'));
-    });
-}
+    <script>
+        const sidebar = document.getElementById('sidebar');
+        const contentWrapper = document.getElementById('contentWrapper');
+        const toggleBtn = document.getElementById('sidebarToggle');
+        const sidebarText = document.querySelectorAll('.sidebar-text');
+        const adminFooter = document.getElementById('adminFooter');
 
-function logout() {
-    if(confirm('Are you sure you want to logout?')) {
-        document.getElementById('global-logout-form').submit();
-    }
-}
-
-// load admin info
-fetch("/api/admin/dashboard")
-.then(res => {
-    if(res.status === 401){
-        window.location = "/admin";
-    }
-    return res.json();
-})
-.then(data => {
-    if(data.admin){
-        const adminNameEl = document.getElementById("adminName");
-        if(adminNameEl){
-            adminNameEl.innerText = data.admin.name;
+        function updateLayout() {
+            const isCollapsed = localStorage.getItem('sidebar-collapsed') === 'true';
+            if (isCollapsed) {
+                sidebar?.classList.remove('w-[250px]');
+                sidebar?.classList.add('w-[70px]');
+                contentWrapper?.classList.remove('ml-[250px]');
+                contentWrapper?.classList.add('ml-[70px]');
+                sidebarText.forEach(el => el.classList.add('hidden'));
+                if(adminFooter) adminFooter.style.width = 'calc(100% - 70px)';
+            } else {
+                sidebar?.classList.add('w-[250px]');
+                sidebar?.classList.remove('w-[70px]');
+                contentWrapper?.classList.add('ml-[250px]');
+                contentWrapper?.classList.remove('ml-[70px]');
+                sidebarText.forEach(el => el.classList.remove('hidden'));
+                if(adminFooter) adminFooter.style.width = 'calc(100% - 250px)';
+            }
         }
-        const adminInitialEl = document.getElementById("adminInitial");
-        if(adminInitialEl){
-            adminInitialEl.innerText = data.admin.name.charAt(0).toUpperCase();
-        }
-    }
-});
-</script>
-@stack('scripts')
 
+        // Initialize layout
+        updateLayout();
+
+        if (toggleBtn) {
+            toggleBtn.addEventListener('click', () => {
+                const isCollapsed = localStorage.getItem('sidebar-collapsed') === 'true';
+                localStorage.setItem('sidebar-collapsed', !isCollapsed);
+                updateLayout();
+            });
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                document.getElementById('global-logout-form').submit();
+            }
+        }
+
+        function openChangePasswordModal() {
+            document.getElementById('passwordModal').classList.remove('hidden');
+            document.getElementById('changePasswordForm').reset();
+            hideMessages();
+        }
+
+        function closeChangePasswordModal() {
+            document.getElementById('passwordModal').classList.add('hidden');
+        }
+
+        function hideMessages() {
+            document.getElementById('passwordError').classList.add('hidden');
+            document.getElementById('passwordSuccess').classList.add('hidden');
+        }
+
+        async function handlePasswordChange(e) {
+            e.preventDefault();
+            hideMessages();
+            
+            const btn = document.getElementById('submitPasswordBtn');
+            const originalText = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Processing...';
+
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData);
+
+            try {
+                const response = await fetch('/api/admin/change-password', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json',
+                    },
+                    body: JSON.stringify(data),
+                    credentials: 'include'
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    document.getElementById('passwordSuccess').innerText = result.message;
+                    document.getElementById('passwordSuccess').classList.remove('hidden');
+                    setTimeout(closeChangePasswordModal, 2000);
+                } else {
+                    let errorMsg = result.message || 'Validation failed';
+                    if (result.errors) {
+                        errorMsg = Object.values(result.errors).flat().join('<br>');
+                    }
+                    document.getElementById('passwordError').innerHTML = errorMsg;
+                    document.getElementById('passwordError').classList.remove('hidden');
+                }
+            } catch (error) {
+                document.getElementById('passwordError').innerText = 'Something went wrong. Please try again.';
+                document.getElementById('passwordError').classList.remove('hidden');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = originalText;
+            }
+        }
+
+        // Fetch Admin Info with cache busting
+        fetch("/api/admin/dashboard?cb=" + Date.now(), {
+            credentials: 'include',
+            headers: {
+                'Accept': 'application/json'
+            }
+        })
+            .then(res => {
+                if (res.status === 401) window.location = "/admin";
+                return res.json();
+            })
+            .then(data => {
+                console.log("Admin Data:", data);
+                if (data.admin) {
+                    const nameElements = document.querySelectorAll('.admin-name');
+                    const initialElements = document.querySelectorAll('.admin-initial');
+                    
+                    nameElements.forEach(el => {
+                        el.innerText = data.admin.name || 'Admin';
+                    });
+                    
+                    initialElements.forEach(el => {
+                        const name = data.admin.name || 'A';
+                        el.innerText = name.charAt(0).toUpperCase();
+                    });
+                }
+            })
+            .catch(err => console.error("Failed to fetch admin info:", err));
+    </script>
+    @stack('scripts')
 </body>
 </html>
