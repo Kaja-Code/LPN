@@ -11,25 +11,25 @@
             <span class="sidebar-text font-medium">Dashboard</span>
         </a>
         
-        <a href="#" class="sidebar-link">
+        <a href="/admin/properties" class="sidebar-link">
             <span class="w-10 flex justify-center text-xl">
                 <i class="fa-solid fa-building"></i>
             </span>
             <span class="sidebar-text font-medium">Properties</span>
         </a>
         
-        <a href="#" class="sidebar-link">
+        <a href="/admin/lands" class="sidebar-link">
             <span class="w-10 flex justify-center text-xl">
-                <i class="fa-solid fa-user-tie"></i>
+                <i class="fa-solid fa-map"></i>
             </span>
-            <span class="sidebar-text font-medium">Agents</span>
+            <span class="sidebar-text font-medium">Lands</span>
         </a>
         
-        <a href="#" class="sidebar-link">
+        <a href="/admin/rentals" class="sidebar-link">
             <span class="w-10 flex justify-center text-xl">
-                <i class="fa-solid fa-users"></i>
+                <i class="fa-solid fa-key"></i>
             </span>
-            <span class="sidebar-text font-medium">Users</span>
+            <span class="sidebar-text font-medium">Rentals</span>
         </a>
     </nav>
 </aside>

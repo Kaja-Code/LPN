@@ -3,7 +3,7 @@
         <button id="sidebarToggle" class="text-gray-500 hover:text-gray-700 transition-colors focus:outline-none">
             <i class="fa-solid fa-bars-staggered text-xl"></i>
         </button>
-        <h1 class="text-xl font-bold text-gray-800">Real Estate Admin</h1>
+        <h1 class="text-xl font-bold text-gray-800">LPN Admin</h1>
     </div>
     
     <div class="flex items-center gap-6">
