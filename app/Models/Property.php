@@ -18,6 +18,7 @@ class Property extends Model
         'sqft',
         'images',
         'type',
+        'status',
     ];
 
     protected $casts = [

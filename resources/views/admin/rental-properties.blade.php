@@ -1,11 +1,11 @@
 @extends('admin.layouts.app')
 
-@section('title', 'Rentals')
+@section('title', 'Rentals Properties')
 
 @section('content')
     <div class="mb-8 flex items-center justify-between">
         <div>
-            <h2 class="text-3xl font-extrabold text-gray-900 tracking-tight">Rentals</h2>
+            <h2 class="text-3xl font-extrabold text-gray-900 tracking-tight">Rentals Properties</h2>
             <p class="mt-1 text-sm text-gray-500">Manage all your rental properties here.</p>
         </div>
         <div class="flex gap-3">

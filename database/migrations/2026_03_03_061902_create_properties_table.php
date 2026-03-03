@@ -23,7 +23,8 @@ return new class extends Migration
             $table->integer('baths')->nullable();
             $table->integer('sqft')->nullable();
             $table->json('images')->nullable(); // Store up to 10 image paths
-            $table->enum('type', ['property', 'land', 'rental'])->default('property');
+            $table->string('type');
+            $table->enum('status', ['available', 'sold'])->default('available');
             $table->timestamps();
         });
     }

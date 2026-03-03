@@ -10,7 +10,7 @@ Route::get('/', function () {
 
 // Route::get('/', [HomeController::class, 'index']);
 use App\Http\Controllers\Admin\AuthController;
-
+// Admin Routes
 Route::get('/admin', function () {
     return view('admin.login');
 });
@@ -23,7 +23,13 @@ Route::middleware([AdminJwtMiddleware::class])->group(function() {
     Route::get('/admin/properties', [App\Http\Controllers\Admin\PropertyController::class, 'index'])->name('admin.properties.index');
     Route::get('/admin/properties/add', [App\Http\Controllers\Admin\PropertyController::class, 'create'])->name('admin.properties.add');
     Route::post('/admin/properties/store', [App\Http\Controllers\Admin\PropertyController::class, 'store'])->name('admin.properties.store');
+    Route::get('/admin/properties/{id}', [App\Http\Controllers\Admin\PropertyController::class, 'show'])->name('admin.properties.show');
+    Route::get('/admin/properties/{id}/edit', [App\Http\Controllers\Admin\PropertyController::class, 'edit'])->name('admin.properties.edit');
+    Route::post('/admin/properties/update/{id}', [App\Http\Controllers\Admin\PropertyController::class, 'update'])->name('admin.properties.update');
+    Route::post('/admin/properties/delete/{id}', [App\Http\Controllers\Admin\PropertyController::class, 'destroy'])->name('admin.properties.delete');
+    Route::post('/admin/properties/status/{id}', [App\Http\Controllers\Admin\PropertyController::class, 'updateStatus'])->name('admin.properties.status');
     Route::get('/admin/lands', function() { return view('admin.lands'); });
-    Route::get('/admin/rentals', function() { return view('admin.rentals'); });
+    Route::get('/admin/rental-properties', function() { return view('admin.rental-properties'); });
+    Route::get('/admin/rental-lands', function() { return view('admin.rental-lands'); });
 });
 

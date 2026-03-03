@@ -4,32 +4,39 @@
     </div>
     
     <nav class="space-y-1">
-        <a href="/admin/dashboard" class="sidebar-link active">
+        <a href="/admin/dashboard" class="sidebar-link {{ request()->is('admin/dashboard') ? 'active' : '' }}">
             <span class="w-10 flex justify-center text-xl">
                 <i class="fa-solid fa-chart-line"></i>
             </span>
             <span class="sidebar-text font-medium">Dashboard</span>
         </a>
         
-        <a href="/admin/properties" class="sidebar-link">
+        <a href="/admin/properties" class="sidebar-link {{ request()->is('admin/properties*') ? 'active' : '' }}">
             <span class="w-10 flex justify-center text-xl">
                 <i class="fa-solid fa-building"></i>
             </span>
-            <span class="sidebar-text font-medium">Properties</span>
+            <span class="sidebar-text font-medium">Sales Properties</span>
         </a>
         
-        <a href="/admin/lands" class="sidebar-link">
+        <a href="/admin/lands" class="sidebar-link {{ request()->is('admin/lands*') ? 'active' : '' }}">
             <span class="w-10 flex justify-center text-xl">
                 <i class="fa-solid fa-map"></i>
             </span>
-            <span class="sidebar-text font-medium">Lands</span>
+            <span class="sidebar-text font-medium">Sales Lands</span>
         </a>
         
-        <a href="/admin/rentals" class="sidebar-link">
+        <a href="/admin/rental-properties" class="sidebar-link {{ request()->is('admin/rental-properties*') ? 'active' : '' }}">
             <span class="w-10 flex justify-center text-xl">
                 <i class="fa-solid fa-key"></i>
             </span>
-            <span class="sidebar-text font-medium">Rentals</span>
+            <span class="sidebar-text font-medium">Rental Properties</span>
+        </a>
+        
+        <a href="/admin/rental-lands" class="sidebar-link {{ request()->is('admin/rental-lands*') ? 'active' : '' }}">
+            <span class="w-10 flex justify-center text-xl">
+                <i class="fa-solid fa-key"></i>
+            </span>
+            <span class="sidebar-text font-medium">Rental Lands</span>
         </a>
     </nav>
 </aside>

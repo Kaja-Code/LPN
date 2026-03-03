@@ -63,10 +63,10 @@
                         </div>
 
                         <div>
-                            <label class="block text-sm font-semibold text-gray-700 mb-2">Price (LKR)</label>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Price (LKR) <span class="text-red-500">*</span></label>
                             <div class="relative">
                                 <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 font-medium">Rs.</span>
-                                <input type="number" name="price" required placeholder="0.00" value="{{ old('price') }}"
+                                <input type="number" name="price" required min="0" placeholder="0.00" value="{{ old('price') }}"
                                     class="w-full pl-12 pr-4 py-3 border @error('price') border-red-500 @else border-gray-300 @enderror rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all">
                                 @error('price') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
                             </div>
@@ -74,13 +74,20 @@
 
                         <div>
                             <label class="block text-sm font-semibold text-gray-700 mb-2">Property Type</label>
-                            <select name="type" required
+                            <select name="type" id="propertyTypeSelect" required onchange="toggleCustomType(this.value)"
                                 class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all appearance-none bg-no-repeat bg-[right_1rem_center] bg-[length:1em_1em]"
                                 style="background-image: url('data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22 fill=%22none%22 viewBox=%220%200%2020%2020%22%3E%3Cpath stroke=%22%236b7280%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 stroke-width=%221.5%22 d=%22m6%208%204%204%204-4%22%2F%3E%3C%2Fsvg%3E')">
-                                <option value="property">General Property</option>
-                                <option value="land">Land</option>
-                                <option value="rental">Rental</option>
+                                <option value="House" {{ old('type') == 'House' ? 'selected' : '' }}>House</option>
+                                <option value="Villa" {{ old('type') == 'Villa' ? 'selected' : '' }}>Villa</option>
+                                <option value="other" {{ old('type') == 'other' ? 'selected' : '' }}>Other</option>
                             </select>
+                        </div>
+
+                        <div id="customTypeContainer" style="display: {{ old('type') == 'other' ? 'block' : 'none' }}">
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Specify Property Type</label>
+                            <input type="text" name="custom_type" id="customTypeInput" placeholder="e.g. Penthouse, Apartment" value="{{ old('custom_type') }}"
+                                class="w-full px-4 py-3 border @error('custom_type') border-red-500 @else border-gray-300 @enderror rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all">
+                            @error('custom_type') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
                         </div>
 
                         <div class="md:col-span-2">
@@ -132,11 +139,12 @@
                     
                     <div class="space-y-6">
                         <div>
-                            <label class="block text-sm font-semibold text-gray-700 mb-2">Manual Address / City</label>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Manual Address / City <span class="text-red-500">*</span></label>
                             <div class="relative">
                                 <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"><i class="fa-solid fa-magnifying-glass-location"></i></span>
-                                <input type="text" name="location_manual" placeholder="e.g. Downtown, Colombo"
-                                    class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all">
+                                <input type="text" name="location_manual" required placeholder="e.g. Downtown, Colombo" value="{{ old('location_manual') }}"
+                                    class="w-full pl-10 pr-4 py-3 border @error('location_manual') border-red-500 @else border-gray-300 @enderror rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all">
+                                @error('location_manual') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
                             </div>
                         </div>
 
@@ -171,13 +179,14 @@
                     </h3>
                     
                     <div class="space-y-4">
-                        <div class="border-2 border-dashed border-gray-300 rounded-2xl p-6 text-center hover:border-blue-400 transition-colors group cursor-pointer"
+                        <div class="border-2 border-dashed @error('images') border-red-400 @else border-gray-300 @enderror rounded-2xl p-6 text-center hover:border-blue-400 transition-colors group cursor-pointer"
                              onclick="document.getElementById('imageInput').click()">
-                            <i class="fa-solid fa-cloud-arrow-up text-4xl text-gray-300 group-hover:text-blue-400 mb-3 transition-colors"></i>
-                            <p class="text-sm font-semibold text-gray-600">Click to upload images</p>
-                            <p class="text-xs text-gray-400 mt-1">Up to 10 images (JPEG, PNG, max 2MB each)</p>
+                            <i class="fa-solid fa-cloud-arrow-up text-4xl @error('images') text-red-300 @else text-gray-300 @enderror group-hover:text-blue-400 mb-3 transition-colors"></i>
+                            <p class="text-sm font-semibold text-gray-600">Click to upload images <span class="text-red-500">*</span></p>
+                            <p class="text-xs text-gray-400 mt-1">1 to 10 images (JPEG, PNG, WEBP, max 10MB each)</p>
                             <input type="file" name="images[]" id="imageInput" multiple accept="image/*" class="hidden" onchange="previewImages(event)">
                         </div>
+                        @error('images') <p class="text-red-500 text-xs text-center mt-1">{{ $message }}</p> @enderror
 
                         <div id="imagePreviewContainer" class="grid grid-cols-3 gap-3 mt-4">
                             <!-- Preview images will appear here -->
@@ -198,12 +207,12 @@
     </form>
 
     <!-- Google Maps API -->
-    <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_GOOGLE_MAPS_API_KEY_HERE&callback=initMap" async defer></script>
+    <script src="https://maps.googleapis.com/maps/api/js?key={{ config('services.google.map_api_key') }}&callback=initMap" async defer></script>
 
     <script>
         let map, marker;
         function initMap() {
-            const defaultPos = { lat: 6.9271, lng: 79.8612 }; // Colombo
+            const defaultPos = { lat: 9.6615, lng: 80.0068 }; // Jaffna
             map = new google.maps.Map(document.getElementById('map'), {
                 zoom: 12,
                 center: defaultPos,
@@ -251,6 +260,17 @@
                     container.appendChild(div);
                 }
                 reader.readAsDataURL(files[i]);
+            }
+        }
+        function toggleCustomType(value) {
+            const container = document.getElementById('customTypeContainer');
+            const input = document.getElementById('customTypeInput');
+            if (value === 'other') {
+                container.style.display = 'block';
+                input.setAttribute('required', 'required');
+            } else {
+                container.style.display = 'none';
+                input.removeAttribute('required');
             }
         }
     </script>
