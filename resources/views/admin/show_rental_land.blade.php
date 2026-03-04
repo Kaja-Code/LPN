@@ -126,6 +126,11 @@
                 <div class="absolute -right-6 -top-6 w-32 h-32 bg-white/10 rounded-full blur-2xl"></div>
                 <p class="text-blue-100 font-bold uppercase tracking-widest text-xs mb-1">Monthly Rent</p>
                 <h3 class="text-4xl font-black mb-6">Rs. {{ number_format($rental_land->rent_price) }}</h3>
+                @if($rental_land->negotiable)
+                    <p class="text-blue-50 font-bold tracking-tight mb-4 -mt-4 bg-white/20 inline-block px-3 py-1 rounded-full text-sm">
+                        <i class="fa-solid fa-handshake mr-1"></i> Price is Negotiable
+                    </p>
+                @endif
                 @if($rental_land->advance_amount)
                     <p class="text-blue-100 text-sm mb-4"><i class="fa-solid fa-money-bill-wave"></i> Advance: Rs. {{ number_format($rental_land->advance_amount) }}</p>
                 @endif

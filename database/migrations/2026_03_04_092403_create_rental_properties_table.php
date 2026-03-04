@@ -24,6 +24,7 @@ return new class extends Migration
             $table->json('images')->nullable(); // Store up to 10 image paths
             $table->string('type');
             $table->decimal('rent_price', 15, 2);         // Monthly rent in LKR
+            $table->boolean('negotiable')->default(false);
             $table->decimal('advance_amount', 15, 2)->nullable(); // Advance payment
             $table->integer('rent_years')->nullable();    // Lease duration in years
             $table->enum('status', ['available', 'rented'])->default('available');

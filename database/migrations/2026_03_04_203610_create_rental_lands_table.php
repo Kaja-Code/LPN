@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('title');
             $table->decimal('rent_price', 15, 2);         // Monthly rent in LKR
+             $table->boolean('negotiable')->default(false);
             $table->decimal('advance_amount', 15, 2)->nullable(); // Advance payment
             $table->integer('rent_years')->nullable();    // Lease duration in years
             $table->string('location_manual')->nullable();

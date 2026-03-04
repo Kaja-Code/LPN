@@ -117,6 +117,11 @@
                 <div class="absolute -right-6 -top-6 w-32 h-32 bg-white/10 rounded-full blur-2xl"></div>
                 <p class="text-blue-100 font-bold uppercase tracking-widest text-xs mb-1">Asking Price</p>
                 <h3 class="text-4xl font-black mb-6">Rs. {{ number_format($land->price) }}</h3>
+                @if($land->negotiable)
+                    <p class="text-blue-50 font-bold tracking-tight mb-4 -mt-4 bg-white/20 inline-block px-3 py-1 rounded-full text-sm">
+                        <i class="fa-solid fa-handshake mr-1"></i> Price is Negotiable
+                    </p>
+                @endif
                 <div class="flex flex-wrap gap-2">
                     <div class="flex items-center gap-2 bg-white/10 backdrop-blur w-fit px-4 py-1.5 rounded-full text-sm font-bold border border-white/20">
                         <span class="w-2 h-2 rounded-full bg-green-300"></span>

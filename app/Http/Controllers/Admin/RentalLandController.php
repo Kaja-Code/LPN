@@ -53,6 +53,7 @@ class RentalLandController extends Controller
                 'sqft' => 'nullable|integer',
                 'images' => 'required|array|min:1|max:10',
                 'images.*' => 'image|mimes:jpeg,png,jpg,gif,svg,webp|max:10240',
+                'negotiable' => 'nullable|boolean',
             ]);
         } catch (\Illuminate\Validation\ValidationException $e) {
             Log::warning('Rental Land validation failed.', ['errors' => $e->errors()]);
@@ -76,6 +77,7 @@ class RentalLandController extends Controller
             RentalLand::create([
                 'title' => $request->title,
                 'rent_price' => $request->rent_price,
+                'negotiable' => $request->has('negotiable') ? true : false,
                 'advance_amount' => $request->advance_amount,
                 'rent_years' => $request->rent_years,
                 'location_manual' => $request->location_manual,
@@ -123,6 +125,7 @@ class RentalLandController extends Controller
                 'images' => 'nullable|array',
                 'images.*' => 'image|mimes:jpeg,png,jpg,gif,svg,webp|max:10240',
                 'existing_images' => 'nullable|array',
+                'negotiable' => 'nullable|boolean',
             ]);
         } catch (\Illuminate\Validation\ValidationException $e) {
             throw $e;
@@ -146,6 +149,7 @@ class RentalLandController extends Controller
             $rental_land->update([
                 'title' => $request->title,
                 'rent_price' => $request->rent_price,
+                'negotiable' => $request->has('negotiable') ? true : false,
                 'advance_amount' => $request->advance_amount,
                 'rent_years' => $request->rent_years,
                 'location_manual' => $request->location_manual,

@@ -41,7 +41,7 @@
         
         <a href="/admin/rental-lands" class="sidebar-link {{ request()->is('admin/rental-lands*') ? 'active' : '' }}">
             <span class="w-10 flex justify-center text-xl">
-                <i class="fa-solid fa-key"></i>
+                <i class="fa-solid fa-map-location-dot"></i>
             </span>
             <span class="sidebar-text font-medium">Rental Lands</span>
         </a>

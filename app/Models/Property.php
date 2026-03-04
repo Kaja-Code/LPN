@@ -9,6 +9,7 @@ class Property extends Model
     protected $fillable = [
         'title',
         'price',
+        'negotiable',
         'location_manual',
         'latitude',
         'longitude',
@@ -25,5 +26,6 @@ class Property extends Model
     protected $casts = [
         'images' => 'array',
         'display' => 'boolean',
+        'negotiable' => 'boolean',
     ];
 }

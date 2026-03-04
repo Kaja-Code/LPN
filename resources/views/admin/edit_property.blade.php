@@ -70,6 +70,13 @@
                                     class="w-full pl-12 pr-4 py-3 border @error('price') border-red-500 @else border-gray-300 @enderror rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all">
                                 @error('price') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
                             </div>
+                            <div class="mt-4 flex items-center justify-between bg-gray-50 px-4 py-3 rounded-xl border border-gray-200">
+                                <span class="text-sm font-semibold text-gray-700">Price is Negotiable</span>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" name="negotiable" value="1" {{ old('negotiable', $property->negotiable) ? 'checked' : '' }} class="sr-only peer">
+                                    <div class="w-11 h-6 bg-gray-300 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                                </label>
+                            </div>
                         </div>
 
                         @php

@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('title');
             $table->decimal('price', 15, 2); // Price in LKR
+            $table->boolean('negotiable')->default(false);
             $table->string('location_manual')->nullable();
             $table->decimal('latitude', 10, 8)->nullable();
             $table->decimal('longitude', 11, 8)->nullable();

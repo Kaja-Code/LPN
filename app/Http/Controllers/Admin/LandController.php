@@ -51,6 +51,7 @@ class LandController extends Controller
                 'sqft' => 'nullable|integer',
                 'images' => 'required|array|min:1|max:10',
                 'images.*' => 'image|mimes:jpeg,png,jpg,gif,svg,webp|max:10240',
+                'negotiable' => 'nullable|boolean',
             ]);
         } catch (\Illuminate\Validation\ValidationException $e) {
             Log::warning('Land validation failed.', ['errors' => $e->errors()]);
@@ -74,6 +75,7 @@ class LandController extends Controller
             Land::create([
                 'title' => $request->title,
                 'price' => $request->price,
+                'negotiable' => $request->has('negotiable') ? true : false,
                 'location_manual' => $request->location_manual,
                 'latitude' => $request->latitude,
                 'longitude' => $request->longitude,
@@ -117,6 +119,7 @@ class LandController extends Controller
                 'images' => 'nullable|array',
                 'images.*' => 'image|mimes:jpeg,png,jpg,gif,svg,webp|max:10240',
                 'existing_images' => 'nullable|array',
+                'negotiable' => 'nullable|boolean',
             ]);
         } catch (\Illuminate\Validation\ValidationException $e) {
             throw $e;
@@ -140,6 +143,7 @@ class LandController extends Controller
             $land->update([
                 'title' => $request->title,
                 'price' => $request->price,
+                'negotiable' => $request->has('negotiable') ? true : false,
                 'location_manual' => $request->location_manual,
                 'latitude' => $request->latitude,
                 'longitude' => $request->longitude,

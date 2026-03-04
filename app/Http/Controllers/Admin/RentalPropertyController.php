@@ -61,6 +61,7 @@ class RentalPropertyController extends Controller
                 'images.*'        => 'image|mimes:jpeg,png,jpg,gif,svg,webp|max:10240',
                 'type'            => 'required|string',
                 'custom_type'     => 'required_if:type,other|nullable|string|max:255',
+                'negotiable'      => 'nullable|boolean',
             ], [
                 'images.required'         => 'Please upload at least one property image.',
                 'images.min'              => 'Please upload at least one property image.',
@@ -95,6 +96,7 @@ class RentalPropertyController extends Controller
             $property = RentalProperty::create([
                 'title'          => $request->title,
                 'rent_price'     => $request->rent_price,
+                'negotiable'     => $request->has('negotiable') ? true : false,
                 'advance_amount' => $request->advance_amount,
                 'rent_years'     => $request->rent_years,
                 'location_manual'=> $request->location_manual,
@@ -152,6 +154,7 @@ class RentalPropertyController extends Controller
                 'type'            => 'required|string',
                 'custom_type'     => 'required_if:type,other|nullable|string|max:255',
                 'existing_images' => 'nullable|array',
+                'negotiable'      => 'nullable|boolean',
             ], [
                 'location_manual.required' => 'The location/address field is required.',
             ]);
@@ -198,6 +201,7 @@ class RentalPropertyController extends Controller
             $property->update([
                 'title'          => $request->title,
                 'rent_price'     => $request->rent_price,
+                'negotiable'     => $request->has('negotiable') ? true : false,
                 'advance_amount' => $request->advance_amount,
                 'rent_years'     => $request->rent_years,
                 'location_manual'=> $request->location_manual,

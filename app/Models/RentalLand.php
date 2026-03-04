@@ -11,6 +11,7 @@ class RentalLand extends Model
     protected $fillable = [
         'title',
         'rent_price',
+        'negotiable',
         'advance_amount',
         'rent_years',
         'location_manual',
@@ -26,5 +27,6 @@ class RentalLand extends Model
     protected $casts = [
         'images' => 'array',
         'display' => 'boolean',
+        'negotiable' => 'boolean',
     ];
 }

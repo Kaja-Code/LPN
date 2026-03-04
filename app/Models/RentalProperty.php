@@ -20,6 +20,7 @@ class RentalProperty extends Model
         'images',
         'type',
         'rent_price',
+        'negotiable',
         'advance_amount',
         'rent_years',
         'status',
@@ -29,5 +30,6 @@ class RentalProperty extends Model
     protected $casts = [
         'images'  => 'array',
         'display' => 'boolean',
+        'negotiable' => 'boolean',
     ];
 }

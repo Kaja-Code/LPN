@@ -60,6 +60,7 @@ class PropertyController extends Controller
                 'images.*' => 'image|mimes:jpeg,png,jpg,gif,svg,webp|max:10240',
                 'type' => 'required|string',
                 'custom_type' => 'required_if:type,other|nullable|string|max:255',
+                'negotiable' => 'nullable|boolean',
             ], [
                 'images.required' => 'Please upload at least one property image.',
                 'images.min' => 'Please upload at least one property image.',
@@ -97,6 +98,7 @@ class PropertyController extends Controller
             $property = Property::create([
                 'title' => $request->title,
                 'price' => $request->price,
+                'negotiable' => $request->has('negotiable') ? true : false,
                 'location_manual' => $request->location_manual,
                 'latitude' => $request->latitude,
                 'longitude' => $request->longitude,
@@ -150,6 +152,7 @@ class PropertyController extends Controller
                 'type' => 'required|string',
                 'custom_type' => 'required_if:type,other|nullable|string|max:255',
                 'existing_images' => 'nullable|array',
+                'negotiable' => 'nullable|boolean',
             ], [
                 'location_manual.required' => 'The location/address field is required.',
             ]);
@@ -196,6 +199,7 @@ class PropertyController extends Controller
             $property->update([
                 'title' => $request->title,
                 'price' => $request->price,
+                'negotiable' => $request->has('negotiable') ? true : false,
                 'location_manual' => $request->location_manual,
                 'latitude' => $request->latitude,
                 'longitude' => $request->longitude,

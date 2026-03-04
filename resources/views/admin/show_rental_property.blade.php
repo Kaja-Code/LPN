@@ -118,7 +118,11 @@
                 <div class="absolute -right-6 -top-6 w-32 h-32 bg-white/10 rounded-full blur-2xl"></div>
                 <p class="text-blue-100 font-bold uppercase tracking-widest text-xs mb-1">Rent / Month</p>
                 <h3 class="text-4xl font-black mb-2">Rs. {{ number_format($property->rent_price) }}</h3>
-
+                @if($property->negotiable)
+                    <p class="text-blue-50 font-bold tracking-tight mb-4 -mt-1 bg-white/20 inline-block px-3 py-1 rounded-full text-sm">
+                        <i class="fa-solid fa-handshake mr-1"></i> Price is Negotiable
+                    </p>
+                @endif
                 @if($property->advance_amount)
                 <div class="bg-white/15 rounded-xl px-4 py-2 mb-4 text-sm">
                     <span class="text-blue-100">Advance:</span>
