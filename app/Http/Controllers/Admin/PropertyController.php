@@ -224,6 +224,15 @@ class PropertyController extends Controller
         return redirect()->back()->with('success', 'Property status updated successfully!');
     }
 
+    public function toggleDisplay($id)
+    {
+        $property = Property::findOrFail($id);
+        $property->display = !$property->display;
+        $property->save();
+
+        return redirect()->back()->with('success', 'Property display visibility updated successfully!');
+    }
+
     public function destroy($id)
     {
         $property = Property::findOrFail($id);

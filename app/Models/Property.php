@@ -19,9 +19,11 @@ class Property extends Model
         'images',
         'type',
         'status',
+        'display',
     ];
 
     protected $casts = [
         'images' => 'array',
+        'display' => 'boolean',
     ];
 }

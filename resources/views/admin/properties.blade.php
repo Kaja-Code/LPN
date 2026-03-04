@@ -83,8 +83,8 @@
                         <th class="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider">Property</th>
                         <th class="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider">Type</th>
                         <th class="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider">Price</th>
-                        <th class="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider">Details</th>
                         <th class="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider">Status</th>
+                        <th class="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider">Display</th>
                         <th class="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider">Actions</th>
                     </tr>
                 </thead>
@@ -119,16 +119,14 @@
                             <td class="px-6 py-4">
                                 <div class="font-bold text-gray-900">Rs. {{ number_format($property->price, 2) }}</div>
                             </td>
-                            <td class="px-6 py-4 whitespace-nowrap">
-                                <div class="flex gap-4 text-xs text-gray-500">
-                                    <span title="Bedrooms"><i class="fa-solid fa-bed mr-1"></i> {{ $property->beds ?? 0 }}</span>
-                                    <span title="Bathrooms"><i class="fa-solid fa-bath mr-1"></i> {{ $property->baths ?? 0 }}</span>
-                                    <span title="Area"><i class="fa-solid fa-ruler-combined mr-1"></i> {{ $property->sqft ?? 0 }} sqft</span>
-                                </div>
-                            </td>
                             <td class="px-6 py-4">
                                 <span class="px-2 py-1 text-xs font-bold rounded-full {{ $property->status === 'available' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700' }}">
                                     {{ ucfirst($property->status) }}
+                                </span>
+                            </td>
+                            <td class="px-6 py-4">
+                                <span class="px-2 py-1 text-xs font-bold rounded-full {{ !$property->display ? 'bg-blue-100 text-blue-700' : 'bg-gray-100 text-gray-700' }}">
+                                    {{ !$property->display ? 'Visible' : 'Hidden' }}
                                 </span>
                             </td>
                             <td class="px-6 py-4">
@@ -139,8 +137,14 @@
                                             <i class="fa-solid {{ $property->status === 'available' ? 'fa-cart-shopping' : 'fa-check' }}"></i>
                                         </button>
                                     </form>
+                                    <form action="{{ route('admin.properties.display', $property->id) }}" method="POST" class="inline" onsubmit="return confirm('Are you sure you want to {{ $property->display ? 'show' : 'hide' }} this property?');">
+                                        @csrf
+                                        <button type="submit" class="p-2 {{ $property->display ? 'text-blue-600 hover:bg-blue-50' : 'text-gray-600 hover:bg-gray-50' }} rounded-lg transition-colors" title="{{ $property->display ? 'Show' : 'Hide' }}">
+                                            <i class="fa-solid {{ $property->display ? 'fa-eye' : 'fa-eye-slash' }}"></i>
+                                        </button>
+                                    </form>
                                     <a href="{{ route('admin.properties.show', $property->id) }}" class="p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors" title="View Details">
-                                        <i class="fa-solid fa-eye"></i>
+                                        <i class="fa-solid fa-up-right-from-square"></i>
                                     </a>
                                     <a href="{{ route('admin.properties.edit', $property->id) }}" class="p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors" title="Edit"><i class="fa-solid fa-pen-to-square"></i></a>
                                     <form action="{{ route('admin.properties.delete', $property->id) }}" method="POST" class="inline" onsubmit="return confirm('Are you sure you want to delete this property? This action cannot be undone.');">

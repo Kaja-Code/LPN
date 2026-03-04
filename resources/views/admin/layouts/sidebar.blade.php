@@ -24,6 +24,13 @@
             </span>
             <span class="sidebar-text font-medium">Sales Lands</span>
         </a>
+
+        <a href="/admin/sales-construction" class="sidebar-link {{ request()->is('admin/sales-construction*') ? 'active' : '' }}">
+            <span class="w-10 flex justify-center text-xl">
+                <i class="fa-solid fa-helmet-safety"></i>
+            </span>
+            <span class="sidebar-text font-medium">Sales Construction</span>
+        </a>
         
         <a href="/admin/rental-properties" class="sidebar-link {{ request()->is('admin/rental-properties*') ? 'active' : '' }}">
             <span class="w-10 flex justify-center text-xl">
@@ -38,5 +45,28 @@
             </span>
             <span class="sidebar-text font-medium">Rental Lands</span>
         </a>
+
+        <a href="/admin/rental-construction" class="sidebar-link {{ request()->is('admin/rental-construction*') ? 'active' : '' }}">
+            <span class="w-10 flex justify-center text-xl">
+                <i class="fa-solid fa-helmet-safety"></i>
+            </span>
+            <span class="sidebar-text font-medium">Rental Construction</span>
+        </a>
+
+        <a href="/admin/blogs" class="sidebar-link {{ request()->is('admin/blogs*') ? 'active' : '' }}">
+            <span class="w-10 flex justify-center text-xl">
+                <i class="fa-solid fa-blog"></i>
+            </span>
+            <span class="sidebar-text font-medium">Blogs</span>
+        </a>
     </nav>
+
+    <div class="absolute bottom-4 left-0 w-full px-4 border-t border-slate-800 pt-4">
+        <a href="/admin/contacts" class="sidebar-link {{ request()->is('admin/contacts*') ? 'active' : '' }}">
+            <span class="w-10 flex justify-center text-xl">
+                <i class="fa-solid fa-envelope"></i>
+            </span>
+            <span class="sidebar-text font-medium">Contacts</span>
+        </a>
+    </div>
 </aside>

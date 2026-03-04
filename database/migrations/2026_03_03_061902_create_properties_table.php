@@ -25,6 +25,7 @@ return new class extends Migration
             $table->json('images')->nullable(); // Store up to 10 image paths
             $table->string('type');
             $table->enum('status', ['available', 'sold'])->default('available');
+            $table->boolean('display')->default(0);
             $table->timestamps();
         });
     }
