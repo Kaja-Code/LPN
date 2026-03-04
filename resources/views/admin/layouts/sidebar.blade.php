@@ -29,7 +29,7 @@
             <span class="w-10 flex justify-center text-xl">
                 <i class="fa-solid fa-helmet-safety"></i>
             </span>
-            <span class="sidebar-text font-medium">Sales Construction</span>
+            <span class="sidebar-text font-medium"> Construction</span>
         </a>
         
         <a href="/admin/rental-properties" class="sidebar-link {{ request()->is('admin/rental-properties*') ? 'active' : '' }}">
@@ -46,12 +46,12 @@
             <span class="sidebar-text font-medium">Rental Lands</span>
         </a>
 
-        <a href="/admin/rental-construction" class="sidebar-link {{ request()->is('admin/rental-construction*') ? 'active' : '' }}">
+        <!-- <a href="/admin/rental-construction" class="sidebar-link {{ request()->is('admin/rental-construction*') ? 'active' : '' }}">
             <span class="w-10 flex justify-center text-xl">
                 <i class="fa-solid fa-helmet-safety"></i>
             </span>
             <span class="sidebar-text font-medium">Rental Construction</span>
-        </a>
+        </a> -->
 
         <a href="/admin/blogs" class="sidebar-link {{ request()->is('admin/blogs*') ? 'active' : '' }}">
             <span class="w-10 flex justify-center text-xl">

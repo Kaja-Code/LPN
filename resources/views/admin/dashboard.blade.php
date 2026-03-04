@@ -3,73 +3,123 @@
 @section('title', 'Admin Dashboard')
 
 @section('content')
-    <div class="mb-8 flex items-center justify-between">
+    <div class="mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
             <h2 class="text-3xl font-extrabold text-gray-900 tracking-tight">Dashboard Overview</h2>
-            <p class="mt-1 text-sm text-gray-500">Welcome back, <span class="font-semibold admin-name">Admin</span>!</p>
+            <p class="mt-1 text-sm text-gray-500">Welcome back! Here's what's happening today.</p>
         </div>
-        <div class="flex gap-3">
-            <button class="bg-white border border-gray-300 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-50 transition-colors shadow-sm">
-                <i class="fa-solid fa-download mr-2 text-gray-400"></i> Download Report
-            </button>
-            <button class="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors shadow-sm">
-                <i class="fa-solid fa-plus mr-2"></i> Add Property
-            </button>
+        <div class="flex flex-wrap gap-3">
+            <a href="{{ route('admin.properties.add') }}" class="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors shadow-sm flex items-center">
+                <i class="fa-solid fa-plus mr-2"></i> Add Sales Prop.
+            </a>
+            <a href="{{ route('admin.rental-properties.add') }}" class="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-indigo-700 transition-colors shadow-sm flex items-center">
+                <i class="fa-solid fa-plus mr-2"></i> Add Rental Prop.
+            </a>
         </div>
     </div>
 
     <!-- Stats Grid -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-        <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 mb-8">
+        <a href="{{ route('admin.properties.index') }}" class="block p-6 bg-white rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
             <div class="flex items-center justify-between mb-4">
                 <div class="w-12 h-12 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center text-xl">
-                    <i class="fa-solid fa-house"></i>
+                    <i class="fa-solid fa-building"></i>
                 </div>
-                <span class="text-green-500 text-xs font-bold bg-green-50 px-2 py-1 rounded-full">+12%</span>
             </div>
-            <h3 class="text-gray-500 text-sm font-medium">Total Properties</h3>
-            <p class="text-2xl font-bold text-gray-900">1,284</p>
-        </div>
+            <h3 class="text-gray-500 text-sm font-medium">Sales Properties</h3>
+            <p class="text-2xl font-bold text-gray-900">{{ number_format($salesProperties) }}</p>
+        </a>
 
-        <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
-            <div class="flex items-center justify-between mb-4">
-                <div class="w-12 h-12 bg-purple-50 text-purple-600 rounded-xl flex items-center justify-center text-xl">
-                    <i class="fa-solid fa-user-tie"></i>
-                </div>
-                <span class="text-green-500 text-xs font-bold bg-green-50 px-2 py-1 rounded-full">+4%</span>
-            </div>
-            <h3 class="text-gray-500 text-sm font-medium">Active Agents</h3>
-            <p class="text-2xl font-bold text-gray-900">85</p>
-        </div>
-
-        <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
-            <div class="flex items-center justify-between mb-4">
-                <div class="w-12 h-12 bg-orange-50 text-orange-600 rounded-xl flex items-center justify-center text-xl">
-                    <i class="fa-solid fa-users"></i>
-                </div>
-                <span class="text-red-500 text-xs font-bold bg-red-50 px-2 py-1 rounded-full">-2%</span>
-            </div>
-            <h3 class="text-gray-500 text-sm font-medium">Monthly Users</h3>
-            <p class="text-2xl font-bold text-gray-900">12,450</p>
-        </div>
-
-        <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+        <a href="{{ route('admin.lands.index') }}" class="block p-6 bg-white rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
             <div class="flex items-center justify-between mb-4">
                 <div class="w-12 h-12 bg-green-50 text-green-600 rounded-xl flex items-center justify-center text-xl">
-                    <i class="fa-solid fa-dollar-sign"></i>
+                    <i class="fa-solid fa-map"></i>
                 </div>
-                <span class="text-green-500 text-xs font-bold bg-green-50 px-2 py-1 rounded-full">+18%</span>
             </div>
-            <h3 class="text-gray-500 text-sm font-medium">Revenue</h3>
-            <p class="text-2xl font-bold text-gray-900">$84,254</p>
-        </div>
+            <h3 class="text-gray-500 text-sm font-medium">Sales Lands</h3>
+            <p class="text-2xl font-bold text-gray-900">{{ number_format($salesLands) }}</p>
+        </a>
+
+        <a href="{{ route('admin.rental-properties.index') }}" class="block p-6 bg-white rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+            <div class="flex items-center justify-between mb-4">
+                <div class="w-12 h-12 bg-indigo-50 text-indigo-600 rounded-xl flex items-center justify-center text-xl">
+                    <i class="fa-solid fa-key"></i>
+                </div>
+            </div>
+            <h3 class="text-gray-500 text-sm font-medium">Rental Properties</h3>
+            <p class="text-2xl font-bold text-gray-900">{{ number_format($rentalProperties) }}</p>
+        </a>
+
+        <a href="{{ route('admin.rental-lands.index') }}" class="block p-6 bg-white rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+            <div class="flex items-center justify-between mb-4">
+                <div class="w-12 h-12 bg-teal-50 text-teal-600 rounded-xl flex items-center justify-center text-xl">
+                    <i class="fa-solid fa-layer-group"></i>
+                </div>
+            </div>
+            <h3 class="text-gray-500 text-sm font-medium">Rental Lands</h3>
+            <p class="text-2xl font-bold text-gray-900">{{ number_format($rentalLands) }}</p>
+        </a>
+
+        <a href="{{ route('admin.constructions.index') }}" class="block p-6 bg-white rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+            <div class="flex items-center justify-between mb-4">
+                <div class="w-12 h-12 bg-orange-50 text-orange-600 rounded-xl flex items-center justify-center text-xl">
+                    <i class="fa-solid fa-helmet-safety"></i>
+                </div>
+            </div>
+            <h3 class="text-gray-500 text-sm font-medium">Sales Constructions</h3>
+            <p class="text-2xl font-bold text-gray-900">{{ number_format($constructions) }}</p>
+        </a>
     </div>
 
-    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 flex flex-col items-center justify-center text-center">
-        <div class="w-20 h-20 bg-blue-50 text-blue-600 rounded-full flex items-center justify-center text-3xl mb-4">
-            <i class="fa-solid fa-rocket"></i>
+    <!-- Quick Actions Section -->
+    <h3 class="text-xl font-bold text-gray-900 mb-4 tracking-tight">Quick Actions</h3>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-8">
+        <a href="{{ route('admin.properties.add') }}" class="flex items-center p-4 bg-white border border-gray-100 rounded-xl hover:bg-gray-50 hover:border-blue-200 transition-all group">
+            <div class="w-10 h-10 bg-gray-100 text-gray-500 rounded-lg flex items-center justify-center mr-3 group-hover:bg-blue-100 group-hover:text-blue-600 transition-colors">
+                <i class="fa-solid fa-building text-sm"></i>
+            </div>
+            <span class="text-sm font-semibold text-gray-700 group-hover:text-blue-700">Add Sales Prop.</span>
+        </a>
+        
+        <a href="{{ route('admin.lands.add') }}" class="flex items-center p-4 bg-white border border-gray-100 rounded-xl hover:bg-gray-50 hover:border-green-200 transition-all group">
+            <div class="w-10 h-10 bg-gray-100 text-gray-500 rounded-lg flex items-center justify-center mr-3 group-hover:bg-green-100 group-hover:text-green-600 transition-colors">
+                <i class="fa-solid fa-map text-sm"></i>
+            </div>
+            <span class="text-sm font-semibold text-gray-700 group-hover:text-green-700">Add Sales Land</span>
+        </a>
+
+        <a href="{{ route('admin.rental-properties.add') }}" class="flex items-center p-4 bg-white border border-gray-100 rounded-xl hover:bg-gray-50 hover:border-indigo-200 transition-all group">
+            <div class="w-10 h-10 bg-gray-100 text-gray-500 rounded-lg flex items-center justify-center mr-3 group-hover:bg-indigo-100 group-hover:text-indigo-600 transition-colors">
+                <i class="fa-solid fa-key text-sm"></i>
+            </div>
+            <span class="text-sm font-semibold text-gray-700 group-hover:text-indigo-700">Add Rental Prop.</span>
+        </a>
+
+        <a href="{{ route('admin.rental-lands.add') }}" class="flex items-center p-4 bg-white border border-gray-100 rounded-xl hover:bg-gray-50 hover:border-teal-200 transition-all group">
+            <div class="w-10 h-10 bg-gray-100 text-gray-500 rounded-lg flex items-center justify-center mr-3 group-hover:bg-teal-100 group-hover:text-teal-600 transition-colors">
+                <i class="fa-solid fa-layer-group text-sm"></i>
+            </div>
+            <span class="text-sm font-semibold text-gray-700 group-hover:text-teal-700">Add Rental Land</span>
+        </a>
+
+        <a href="{{ route('admin.constructions.add') }}" class="flex items-center p-4 bg-white border border-gray-100 rounded-xl hover:bg-gray-50 hover:border-orange-200 transition-all group">
+            <div class="w-10 h-10 bg-gray-100 text-gray-500 rounded-lg flex items-center justify-center mr-3 group-hover:bg-orange-100 group-hover:text-orange-600 transition-colors">
+                <i class="fa-solid fa-helmet-safety text-sm"></i>
+            </div>
+            <span class="text-sm font-semibold text-gray-700 group-hover:text-orange-700">Add Construction</span>
+        </a>
+    </div>
+
+    <!-- Welcome Banner / Tip Section -->
+    <div class="bg-gradient-to-r from-blue-600 to-indigo-700 rounded-2xl shadow-lg p-8 flex border-0 text-white items-center relative overflow-hidden">
+        <div class="absolute right-0 top-0 opacity-10">
+            <i class="fa-solid fa-chart-line text-[200px] -mt-10 -mr-10"></i>
         </div>
-        <h3 class="text-xl font-bold text-gray-900 mb-2">Welcome to your New Dashboard</h3>
-        <p class="text-gray-500 max-w-lg">We've upgraded your admin experience with Tailwind CSS and Font Awesome. Explore the new features and improved responsiveness.</p>
+        <div class="relative z-10 max-w-2xl">
+            <h3 class="text-2xl font-bold mb-2">Everything in one place</h3>
+            <p class="text-blue-100 font-medium leading-relaxed">
+                Your entire real estate portfolio separated into <b>Sales</b> and <b>Rentals</b> is now fully updated and integrated. Navigate through the sidebar or using the quick action cards above to manage the respective categories.
+            </p>
+        </div>
     </div>
 @endsection
