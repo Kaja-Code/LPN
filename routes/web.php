@@ -31,5 +31,10 @@ Route::middleware([AdminJwtMiddleware::class])->group(function() {
     Route::get('/admin/lands', function() { return view('admin.lands'); });
     Route::get('/admin/rental-properties', function() { return view('admin.rental-properties'); });
     Route::get('/admin/rental-lands', function() { return view('admin.rental-lands'); });
+    Route::get('/admin/sales-construction', function() { return view('admin.sales-construction'); });
+    Route::get('/admin/rental-construction', function() { return view('admin.rental-construction'); });
+    Route::get('/admin/blogs', function() { return view('admin.blogs'); });
+    Route::get('/admin/contacts', function() { return view('admin.contacts'); });
+    Route::post('/admin/properties/display/{id}', [App\Http\Controllers\Admin\PropertyController::class, 'toggleDisplay'])->name('admin.properties.display');
 });
 
