@@ -9,14 +9,16 @@
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-<body class="bg-gradient-to-br from-slate-900 to-slate-800 min-h-screen flex items-center justify-center p-4 font-sans text-gray-900">
+<body class="bg-gradient-to-br from-slate-900 to-slate-800 min-h-screen flex items-center justify-center p-4 font-sans text-gray-900 bg-cover bg-center bg-no-repeat relative" style="background-image: url('/images/backimageLPN.jpeg');">
+    <!-- Overlay for better readability -->
+    <div class="absolute inset-0 bg-black/60 z-0"></div>
 
-    <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl p-8 transform transition-all">
+    <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl p-8 transform transition-all z-10 relative">
         <div class="text-center mb-8">
             <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
                 <i class="fa-solid fa-house-chimney text-3xl text-blue-600"></i>
             </div>
-            <h2 class="text-2xl font-bold text-gray-900">Admin Login</h2>
+            <h2 class="text-2xl font-bold text-gray-900">LPN Admin Login</h2>
             <p class="text-gray-500 mt-2 text-sm">Sign in to manage your real estate portal</p>
         </div>
 
