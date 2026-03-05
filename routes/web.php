@@ -12,6 +12,7 @@ Route::get('/', function () {
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\LandController;
 use App\Http\Controllers\Admin\ConstructionController;
+use App\Http\Controllers\Admin\BlogController;
 // Admin Routes
 Route::get('/admin', function () {
     return view('admin.login');
@@ -87,7 +88,15 @@ Route::middleware([AdminJwtMiddleware::class])->group(function() {
     Route::post('/admin/rental-lands/status/{id}', [App\Http\Controllers\Admin\RentalLandController::class, 'updateStatus'])->name('admin.rental-lands.status');
     Route::post('/admin/rental-lands/display/{id}', [App\Http\Controllers\Admin\RentalLandController::class, 'toggleDisplay'])->name('admin.rental-lands.display');
     Route::get('/admin/rental-construction', function() { return view('admin.rental-construction'); });
-    Route::get('/admin/blogs', function() { return view('admin.blogs'); });
+    Route::get('/admin/blogs', [BlogController::class, 'index'])->name('admin.blogs.index');
+    Route::get('/admin/blogs/add', [BlogController::class, 'create'])->name('admin.blogs.add');
+    Route::post('/admin/blogs/store', [BlogController::class, 'store'])->name('admin.blogs.store');
+    Route::get('/admin/blogs/{id}', [BlogController::class, 'show'])->name('admin.blogs.show');
+    Route::get('/admin/blogs/{id}/edit', [BlogController::class, 'edit'])->name('admin.blogs.edit');
+    Route::post('/admin/blogs/update/{id}', [BlogController::class, 'update'])->name('admin.blogs.update');
+    Route::post('/admin/blogs/delete/{id}', [BlogController::class, 'destroy'])->name('admin.blogs.delete');
+    Route::post('/admin/blogs/status/{id}', [BlogController::class, 'toggleDisplay'])->name('admin.blogs.status');
+    
     Route::get('/admin/contacts', function() { return view('admin.contacts'); });
     Route::post('/admin/properties/display/{id}', [App\Http\Controllers\Admin\PropertyController::class, 'toggleDisplay'])->name('admin.properties.display');
 });
