@@ -29,7 +29,7 @@
             <span class="w-10 flex justify-center text-xl">
                 <i class="fa-solid fa-helmet-safety"></i>
             </span>
-            <span class="sidebar-text font-medium"> Construction</span>
+            <span class="sidebar-text font-medium"> Constructions</span>
         </a>
         
         <a href="/admin/rental-properties" class="sidebar-link {{ request()->is('admin/rental-properties*') ? 'active' : '' }}">
@@ -62,11 +62,11 @@
     </nav>
 
     <div class="absolute bottom-4 left-0 w-full px-4 border-t border-slate-800 pt-4">
-        <a href="/admin/contacts" class="sidebar-link {{ request()->is('admin/contacts*') ? 'active' : '' }}">
+        <a href="https://webbuilders.lk/contact/" target="_blank" class="sidebar-link">
             <span class="w-10 flex justify-center text-xl">
                 <i class="fa-solid fa-envelope"></i>
             </span>
-            <span class="sidebar-text font-medium">Contacts</span>
+            <span class="sidebar-text font-medium">Contact Us</span>
         </a>
     </div>
 </aside>
