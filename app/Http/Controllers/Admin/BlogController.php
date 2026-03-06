@@ -12,12 +12,12 @@ class BlogController extends Controller
     public function index()
     {
         $blogs = Blog::with('sections')->latest()->paginate(10);
-        return view('admin.blogs', compact('blogs'));
+        return view('admin.blogs.blogs', compact('blogs'));
     }
 
     public function create()
     {
-        return view('admin.add_blog');
+        return view('admin.blogs.add_blog');
     }
 
     public function store(Request $request)
@@ -88,13 +88,13 @@ class BlogController extends Controller
     public function show($id)
     {
         $blog = Blog::with('sections')->findOrFail($id);
-        return view('admin.show_blog', compact('blog'));
+        return view('admin.blogs.show_blog', compact('blog'));
     }
 
     public function edit($id)
     {
         $blog = Blog::with('sections')->findOrFail($id);
-        return view('admin.edit_blog', compact('blog'));
+        return view('admin.blogs.edit_blog', compact('blog'));
     }
 
     public function update(Request $request, $id)

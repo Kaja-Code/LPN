@@ -30,12 +30,12 @@ class RentalLandController extends Controller
         }
 
         $rental_lands = $query->paginate(10)->withQueryString();
-        return view('admin.rental-lands', compact('rental_lands'));
+        return view('admin.rental_lands.rental-lands', compact('rental_lands'));
     }
 
     public function create()
     {
-        return view('admin.add_rental_land');
+        return view('admin.rental_lands.add_rental_land');
     }
 
     public function store(Request $request)
@@ -98,13 +98,13 @@ class RentalLandController extends Controller
     public function show($id)
     {
         $rental_land = RentalLand::findOrFail($id);
-        return view('admin.show_rental_land', compact('rental_land'));
+        return view('admin.rental_lands.show_rental_land', compact('rental_land'));
     }
 
     public function edit($id)
     {
         $rental_land = RentalLand::findOrFail($id);
-        return view('admin.edit_rental_land', compact('rental_land'));
+        return view('admin.rental_lands.edit_rental_land', compact('rental_land'));
     }
 
     public function update(Request $request, $id)

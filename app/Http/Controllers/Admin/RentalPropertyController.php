@@ -32,12 +32,12 @@ class RentalPropertyController extends Controller
         }
 
         $rentalProperties = $query->paginate(10)->withQueryString();
-        return view('admin.rental-properties', compact('rentalProperties'));
+        return view('admin.rental_properties.rental-properties', compact('rentalProperties'));
     }
 
     public function create()
     {
-        return view('admin.add_rental_property');
+        return view('admin.rental_properties.add_rental_property');
     }
 
     public function store(Request $request)
@@ -121,13 +121,13 @@ class RentalPropertyController extends Controller
     public function show($id)
     {
         $property = RentalProperty::findOrFail($id);
-        return view('admin.show_rental_property', compact('property'));
+        return view('admin.rental_properties.show_rental_property', compact('property'));
     }
 
     public function edit($id)
     {
         $property = RentalProperty::findOrFail($id);
-        return view('admin.edit_rental_property', compact('property'));
+        return view('admin.rental_properties.edit_rental_property', compact('property'));
     }
 
     public function update(Request $request, $id)

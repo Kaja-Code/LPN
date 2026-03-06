@@ -26,12 +26,12 @@ class ConstructionController extends Controller
         }
 
         $constructions = $query->latest()->paginate(10);
-        return view('admin.constructions', compact('constructions'));
+        return view('admin.constructions.constructions', compact('constructions'));
     }
 
     public function create()
     {
-        return view('admin.add_construction');
+        return view('admin.constructions.add_construction');
     }
 
     public function store(Request $request)
@@ -67,13 +67,13 @@ class ConstructionController extends Controller
     public function show($id)
     {
         $construction = Construction::findOrFail($id);
-        return view('admin.show_construction', compact('construction'));
+        return view('admin.constructions.show_construction', compact('construction'));
     }
 
     public function edit($id)
     {
         $construction = Construction::findOrFail($id);
-        return view('admin.edit_construction', compact('construction'));
+        return view('admin.constructions.edit_construction', compact('construction'));
     }
 
     public function update(Request $request, $id)

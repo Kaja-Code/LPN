@@ -87,7 +87,7 @@ Route::middleware([AdminJwtMiddleware::class])->group(function() {
     Route::post('/admin/rental-lands/delete/{id}', [App\Http\Controllers\Admin\RentalLandController::class, 'destroy'])->name('admin.rental-lands.delete');
     Route::post('/admin/rental-lands/status/{id}', [App\Http\Controllers\Admin\RentalLandController::class, 'updateStatus'])->name('admin.rental-lands.status');
     Route::post('/admin/rental-lands/display/{id}', [App\Http\Controllers\Admin\RentalLandController::class, 'toggleDisplay'])->name('admin.rental-lands.display');
-    Route::get('/admin/rental-construction', function() { return view('admin.rental-construction'); });
+    Route::get('/admin/rental-construction', function() { return view('admin.constructions.rental-construction'); });
     Route::get('/admin/blogs', [BlogController::class, 'index'])->name('admin.blogs.index');
     Route::get('/admin/blogs/add', [BlogController::class, 'create'])->name('admin.blogs.add');
     Route::post('/admin/blogs/store', [BlogController::class, 'store'])->name('admin.blogs.store');

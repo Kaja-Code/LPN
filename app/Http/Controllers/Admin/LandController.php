@@ -30,12 +30,12 @@ class LandController extends Controller
         }
 
         $lands = $query->paginate(10)->withQueryString();
-        return view('admin.lands', compact('lands'));
+        return view('admin.lands.lands', compact('lands'));
     }
 
     public function create()
     {
-        return view('admin.add_land');
+        return view('admin.lands.add_land');
     }
 
     public function store(Request $request)
@@ -94,13 +94,13 @@ class LandController extends Controller
     public function show($id)
     {
         $land = Land::findOrFail($id);
-        return view('admin.show_land', compact('land'));
+        return view('admin.lands.show_land', compact('land'));
     }
 
     public function edit($id)
     {
         $land = Land::findOrFail($id);
-        return view('admin.edit_land', compact('land'));
+        return view('admin.lands.edit_land', compact('land'));
     }
 
     public function update(Request $request, $id)

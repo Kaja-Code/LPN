@@ -33,12 +33,12 @@ class PropertyController extends Controller
         }
 
         $properties = $query->paginate(10)->withQueryString();
-        return view('admin.properties', compact('properties'));
+        return view('admin.properties.properties', compact('properties'));
     }
 
     public function create()
     {
-        return view('admin.add_property');
+        return view('admin.properties.add_property');
     }
 
     public function store(Request $request)
@@ -121,13 +121,13 @@ class PropertyController extends Controller
     public function show($id)
     {
         $property = Property::findOrFail($id);
-        return view('admin.show_property', compact('property'));
+        return view('admin.properties.show_property', compact('property'));
     }
 
     public function edit($id)
     {
         $property = Property::findOrFail($id);
-        return view('admin.edit_property', compact('property'));
+        return view('admin.properties.edit_property', compact('property'));
     }
 
     public function update(Request $request, $id)
